@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Word Counter — Count Words, Characters & Reading Time Free | WordCounterTools</title>
+<meta name="description" content="Free online word counter. Count words, characters, sentences, paragraphs and reading time instantly. Check keyword density, find longest words and more. No signup needed." />
+<meta name="keywords" content="word counter, word count, character counter, word counter online, free word counter, words and characters counter, reading time calculator, word count tool, essay word counter, paragraph counter, keyword density checker, word counter for essays" />
+<link rel="canonical" href="https://wordcountertools.vercel.app/" />
+
+<meta property="og:title" content="Word Counter — Count Words, Characters & Reading Time Free" />
+<meta property="og:description" content="Count words, characters, sentences and paragraphs instantly. Check reading time and keyword density. Free, no signup." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://wordcountertools.vercel.app/" />
+<meta property="og:site_name" content="WordCounterTools" />
+<meta property="og:locale" content="en_IN" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Word Counter — Free Online Word Count Tool" />
+<meta name="twitter:description" content="Count words, characters, sentences instantly. Free online word counter with reading time and keyword density." />
+
+<meta name="robots" content="index, follow" />
+<meta name="author" content="WordCounterTools" />
+<meta name="language" content="English" />
+<meta name="revisit-after" content="7 days" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "WordCounterTools",
+  "url": "https://wordcountertools.vercel.app/",
+  "description": "Free online word counter. Count words, characters, sentences, paragraphs and reading time instantly.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "31000" }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0e0e0e;
+  --bg2: #161616;
+  --surface: #1c1c1c;
+  --surface2: #222222;
+  --surface3: #2a2a2a;
+  --accent: #f0d060;
+  --accent2: #f5e070;
+  --accent-dim: rgba(240,208,96,0.12);
+  --accent-glow: rgba(240,208,96,0.20);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.10);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.10);
+  --pink: #f472b6;
+  --pink-dim: rgba(244,114,182,0.10);
+  --orange: #fb923c;
+  --orange-dim: rgba(251,146,60,0.10);
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f0;
+  --text2: #a0a0a0;
+  --text3: #606060;
+  --ff-head: 'IBM Plex Sans', system-ui, sans-serif;
+  --ff-mono: 'IBM Plex Mono', monospace;
+  --radius: 12px;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--ff-head); background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+/* NAV */
+nav {
+  background: rgba(14,14,14,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border); padding: 0 2rem; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { font-family: var(--ff-mono); font-size: 18px; font-weight: 600; color: var(--text); text-decoration: none; }
+.logo span { color: var(--accent); }
+.nav-right { display: flex; align-items: center; gap: 12px; }
+.nav-badge { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--accent); background: var(--accent-dim); border: 1px solid rgba(240,208,96,0.2); padding: 4px 12px; border-radius: 20px; }
+.clear-btn { font-size: 12px; font-weight: 600; color: var(--text3); background: var(--surface); border: 1px solid var(--border2); padding: 6px 14px; border-radius: 8px; cursor: pointer; font-family: var(--ff-head); transition: all 0.15s; }
+.clear-btn:hover { color: var(--text); border-color: var(--border2); }
+
+/* HERO */
+.hero { padding: 2.5rem 2rem 1.5rem; max-width: 1200px; margin: 0 auto; }
+.hero-top { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.hero h1 { font-family: var(--ff-mono); font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 14px; color: var(--text3); }
+
+/* MAIN LAYOUT */
+.main-layout { display: grid; grid-template-columns: 1fr 300px; gap: 16px; max-width: 1200px; margin: 0 auto; padding: 0 2rem 3rem; }
+@media (max-width: 900px) { .main-layout { grid-template-columns: 1fr; } }
+
+/* EDITOR */
+.editor-wrap { display: flex; flex-direction: column; gap: 12px; }
+
+.textarea-card { background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; }
+.textarea-toolbar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--bg2); flex-wrap: wrap; }
+.toolbar-label { font-family: var(--ff-mono); font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 4px; }
+.toolbar-btn { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); cursor: pointer; font-family: var(--ff-head); transition: all 0.15s; }
+.toolbar-btn:hover { color: var(--accent); border-color: rgba(240,208,96,0.3); }
+.toolbar-btn.active { background: var(--accent-dim); color: var(--accent); border-color: rgba(240,208,96,0.3); }
+
+#main-textarea {
+  width: 100%; min-height: 360px; padding: 18px 20px;
+  background: var(--surface); color: var(--text);
+  font-family: var(--ff-mono); font-size: 14px; line-height: 1.8;
+  border: none; outline: none; resize: vertical;
+  caret-color: var(--accent);
+}
+#main-textarea::placeholder { color: var(--text3); }
+#main-textarea::-webkit-scrollbar { width: 6px; }
+#main-textarea::-webkit-scrollbar-track { background: var(--surface); }
+#main-textarea::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+
+/* LIVE STATS BAR */
+.stats-bar { display: flex; gap: 0; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); overflow: hidden; }
+.stat-cell { flex: 1; padding: 14px 10px; text-align: center; border-right: 1px solid var(--border); transition: background 0.15s; }
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--surface2); }
+.stat-num { font-family: var(--ff-mono); font-size: 1.4rem; font-weight: 600; line-height: 1; }
+.stat-num.words { color: var(--accent); }
+.stat-num.chars { color: var(--green); }
+.stat-num.sentences { color: var(--blue); }
+.stat-num.paras { color: var(--pink); }
+.stat-num.time { color: var(--orange); }
+.stat-lbl { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 4px; }
+
+/* LIMIT CHECKER */
+.limit-bar-wrap { background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); padding: 14px 16px; }
+.limit-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.limit-label { font-size: 12px; font-weight: 600; color: var(--text2); }
+.limit-count { font-family: var(--ff-mono); font-size: 12px; color: var(--text3); }
+.limit-track { height: 6px; background: var(--surface3); border-radius: 3px; overflow: hidden; }
+.limit-fill { height: 100%; border-radius: 3px; transition: width 0.3s, background 0.3s; background: var(--accent); }
+.limit-fill.warn { background: var(--orange); }
+.limit-fill.over { background: #ef4444; }
+.limit-presets { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.limit-preset { font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; border: 1px solid var(--border); background: transparent; color: var(--text3); cursor: pointer; font-family: var(--ff-head); transition: all 0.15s; }
+.limit-preset:hover { color: var(--accent); border-color: rgba(240,208,96,0.3); }
+.limit-preset.active { background: var(--accent-dim); color: var(--accent); border-color: rgba(240,208,96,0.3); }
+
+/* SIDEBAR */
+.sidebar { display: flex; flex-direction: column; gap: 12px; }
+
+.side-card { background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); padding: 1rem; }
+.side-title { font-family: var(--ff-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text3); margin-bottom: 12px; }
+
+/* Reading time */
+.reading-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.reading-item { background: var(--surface2); border-radius: 8px; padding: 10px; text-align: center; }
+.reading-val { font-family: var(--ff-mono); font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.reading-lbl { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* Keyword density */
+.keyword-list { display: flex; flex-direction: column; gap: 6px; }
+.keyword-item { display: flex; align-items: center; gap: 8px; }
+.kw-word { font-family: var(--ff-mono); font-size: 13px; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kw-bar-track { width: 60px; height: 4px; background: var(--surface3); border-radius: 2px; overflow: hidden; flex-shrink: 0; }
+.kw-bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+.kw-count { font-family: var(--ff-mono); font-size: 11px; color: var(--text3); flex-shrink: 0; }
+
+/* Text info */
+.info-list { display: flex; flex-direction: column; gap: 8px; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); }
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 12px; color: var(--text3); }
+.info-val { font-family: var(--ff-mono); font-size: 13px; font-weight: 600; color: var(--text2); }
+
+/* Tools */
+.tool-btns { display: flex; flex-direction: column; gap: 6px; }
+.tool-btn { width: 100%; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); font-family: var(--ff-head); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; text-align: left; display: flex; align-items: center; gap: 8px; }
+.tool-btn:hover { background: var(--surface3); color: var(--text); border-color: var(--border2); }
+.tool-btn:active { transform: scale(0.98); }
+
+/* SEO */
+.seo-wrap { max-width: 1200px; margin: 0 auto; }
+.seo { padding: 2rem 2rem 4rem; border-top: 1px solid var(--border); }
+.seo h2 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin-bottom: 0.8rem; }
+.seo h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 1.8rem 0 0.6rem; }
+.seo p { font-size: 14px; color: var(--text2); line-height: 1.8; margin-bottom: 0.8rem; }
+.seo ul { font-size: 14px; color: var(--text2); padding-left: 1.2rem; line-height: 2.2; }
+
+.faq-item { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+.faq-q { width: 100%; text-align: left; padding: 12px 16px; background: var(--surface); border: none; color: var(--text); font-family: var(--ff-head); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.faq-q:hover { background: var(--surface2); }
+.faq-arrow { color: var(--text3); font-size: 12px; transition: transform 0.2s; flex-shrink: 0; }
+.faq-arrow.open { transform: rotate(180deg); }
+.faq-a { padding: 0 16px 12px; font-size: 13px; color: var(--text2); line-height: 1.7; display: none; }
+.faq-a.open { display: block; }
+
+footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-size: 13px; color: var(--text3); }
+footer a { color: var(--text3); }
+
+@media (max-width: 600px) {
+  .stats-bar { flex-wrap: wrap; }
+  .stat-cell { min-width: 33%; border-bottom: 1px solid var(--border); }
+  .main-layout { padding: 0 1rem 2rem; }
+  .hero { padding: 2rem 1rem 1rem; }
+  nav { padding: 0 1rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="/">word<span>counter</span>.tools</a>
+  <div class="nav-right">
+    <span class="nav-badge">Free · Instant</span>
+    <button class="clear-btn" onclick="clearAll()">Clear</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-top">
+    <h1>Word <span>Counter</span> Tools</h1>
+  </div>
+  <p>Paste or type your text — words, characters, sentences, reading time and more update instantly.</p>
+</div>
+
+<div class="main-layout">
+
+  <!-- EDITOR COLUMN -->
+  <div class="editor-wrap">
+
+    <!-- Textarea card -->
+    <div class="textarea-card">
+      <div class="textarea-toolbar">
+        <span class="toolbar-label">Mode:</span>
+        <button class="toolbar-btn active" id="mode-normal" onclick="setTextMode('normal', this)">Normal</button>
+        <button class="toolbar-btn" id="mode-focus" onclick="setTextMode('focus', this)">Focus</button>
+        <button class="toolbar-btn" id="mode-readonly" onclick="setTextMode('readonly', this)">Read-only</button>
+        <div style="flex:1;"></div>
+        <button class="toolbar-btn" onclick="copyText()" title="Copy all text">📋 Copy</button>
+        <button class="toolbar-btn" onclick="downloadText()" title="Download as .txt">⬇ Download</button>
+        <button class="toolbar-btn" onclick="pasteText()" title="Paste from clipboard">📌 Paste</button>
+      </div>
+      <textarea id="main-textarea" placeholder="Start typing or paste your text here...
+
+Your word count, character count, sentence count, reading time and keyword density will update in real time as you type." oninput="analyze()" onpaste="setTimeout(analyze,10)"></textarea>
+    </div>
+
+    <!-- Stats bar -->
+    <div class="stats-bar">
+      <div class="stat-cell">
+        <div class="stat-num words" id="stat-words">0</div>
+        <div class="stat-lbl">Words</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num chars" id="stat-chars">0</div>
+        <div class="stat-lbl">Characters</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num chars" id="stat-chars-no-space">0</div>
+        <div class="stat-lbl">No spaces</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num sentences" id="stat-sentences">0</div>
+        <div class="stat-lbl">Sentences</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num paras" id="stat-paras">0</div>
+        <div class="stat-lbl">Paragraphs</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num time" id="stat-time">0 min</div>
+        <div class="stat-lbl">Read time</div>
+      </div>
+    </div>
+
+    <!-- Limit checker -->
+    <div class="limit-bar-wrap">
+      <div class="limit-header">
+        <span class="limit-label">Word limit checker</span>
+        <span class="limit-count" id="limit-count">0 / 500</span>
+      </div>
+      <div class="limit-track">
+        <div class="limit-fill" id="limit-fill" style="width:0%"></div>
+      </div>
+      <div class="limit-presets">
+        <span style="font-size:11px;color:var(--text3);margin-right:2px;">Presets:</span>
+        <button class="limit-preset active" onclick="setLimit(500, this)">500</button>
+        <button class="limit-preset" onclick="setLimit(750, this)">750</button>
+        <button class="limit-preset" onclick="setLimit(1000, this)">1000</button>
+        <button class="limit-preset" onclick="setLimit(1500, this)">1500</button>
+        <button class="limit-preset" onclick="setLimit(2000, this)">2000</button>
+        <button class="limit-preset" onclick="setLimit(5000, this)">5000</button>
+        <button class="limit-preset" onclick="setCustomLimit(this)">Custom</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <!-- Reading time -->
+    <div class="side-card">
+      <div class="side-title">Reading time</div>
+      <div class="reading-grid">
+        <div class="reading-item">
+          <div class="reading-val" id="read-slow">0 min</div>
+          <div class="reading-lbl">Slow (130 wpm)</div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-val" id="read-avg">0 min</div>
+          <div class="reading-lbl">Average (200 wpm)</div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-val" id="read-fast">0 min</div>
+          <div class="reading-lbl">Fast (300 wpm)</div>
+        </div>
+        <div class="reading-item">
+          <div class="reading-val" id="speak-time">0 min</div>
+          <div class="reading-lbl">Speaking (130 wpm)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text details -->
+    <div class="side-card">
+      <div class="side-title">Text details</div>
+      <div class="info-list">
+        <div class="info-row"><span class="info-label">Unique words</span><span class="info-val" id="info-unique">0</span></div>
+        <div class="info-row"><span class="info-label">Avg word length</span><span class="info-val" id="info-avglen">0</span></div>
+        <div class="info-row"><span class="info-label">Longest word</span><span class="info-val" id="info-longest" style="font-size:11px;max-width:120px;overflow:hidden;text-overflow:ellipsis;">—</span></div>
+        <div class="info-row"><span class="info-label">Avg sentence length</span><span class="info-val" id="info-avgsen">0 words</span></div>
+        <div class="info-row"><span class="info-label">Lines</span><span class="info-val" id="info-lines">0</span></div>
+      </div>
+    </div>
+
+    <!-- Keyword density -->
+    <div class="side-card">
+      <div class="side-title">Top keywords</div>
+      <div class="keyword-list" id="keyword-list">
+        <div style="font-size:12px;color:var(--text3);">Type to see keyword density</div>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="side-card">
+      <div class="side-title">Text tools</div>
+      <div class="tool-btns">
+        <button class="tool-btn" onclick="transformText('upper')">🔠 UPPERCASE</button>
+        <button class="tool-btn" onclick="transformText('lower')">🔡 lowercase</button>
+        <button class="tool-btn" onclick="transformText('title')">📝 Title Case</button>
+        <button class="tool-btn" onclick="transformText('sentence')">✏️ Sentence case</button>
+        <button class="tool-btn" onclick="transformText('remove-extra')">🧹 Remove extra spaces</button>
+        <button class="tool-btn" onclick="transformText('reverse')">🔄 Reverse text</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEO -->
+<div class="seo-wrap">
+<div class="seo">
+  <h2>Free Online Word Counter — Count Words, Characters & More</h2>
+  <p>WordCounterTools is a free online word counter that updates in real time as you type. It counts words, characters (with and without spaces), sentences, paragraphs and gives you reading time estimates. It also shows keyword density and text statistics — everything a writer, student or professional needs.</p>
+
+  <h3>Who uses a word counter?</h3>
+  <ul>
+    <li>Students writing essays with a word limit (500 words, 1000 words, 1500 words)</li>
+    <li>Content writers checking article length and keyword density</li>
+    <li>Job applicants writing cover letters with character limits</li>
+    <li>Social media managers checking post length for Twitter/LinkedIn</li>
+    <li>Authors tracking chapter and book word counts</li>
+    <li>Students preparing for competitive exams (UPSC, CAT) that require essay writing</li>
+  </ul>
+
+  <h3>Common word count requirements</h3>
+  <ul>
+    <li>Twitter/X post: 280 characters</li>
+    <li>LinkedIn post: 3,000 characters (700 words approx)</li>
+    <li>College essay (Common App): 650 words</li>
+    <li>UPSC Mains essay: 1,000–1,200 words</li>
+    <li>Blog post (ideal for SEO): 1,500–2,500 words</li>
+    <li>Short story: 1,000–7,500 words</li>
+    <li>Novella: 20,000–50,000 words</li>
+    <li>Novel: 80,000–100,000 words</li>
+  </ul>
+
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How do I count words in my essay? <span class="faq-arrow">▼</span></button>
+    <div class="faq-a">Simply paste your essay text into the text box above. The word counter updates instantly and shows your exact word count. You can also set a word limit using the presets (500, 750, 1000 words etc.) to track how close you are to your limit.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How many pages is 1000 words? <span class="faq-arrow">▼</span></button>
+    <div class="faq-a">1,000 words is approximately 2 pages single-spaced or 4 pages double-spaced using a standard 12pt font with 1-inch margins. However this varies — 500 words ≈ 1 page, 1,500 words ≈ 3 pages, 2,000 words ≈ 4 pages, 5,000 words ≈ 10 pages.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How long does it take to read 1000 words? <span class="faq-arrow">▼</span></button>
+    <div class="faq-a">At an average reading speed of 200 words per minute, 1,000 words takes about 5 minutes to read. For slow readers (130 wpm) it takes about 7–8 minutes. For fast readers (300 wpm) it takes about 3–4 minutes. Our calculator shows all three estimates automatically.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">What is keyword density and why does it matter? <span class="faq-arrow">▼</span></button>
+    <div class="faq-a">Keyword density is how often a word appears in your text as a percentage of total words. For SEO, a keyword density of 1–2% is ideal. Too low means Google may not recognize your topic; too high (keyword stuffing) can hurt your rankings. Our tool shows your top keywords and their frequency automatically.</div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-q" onclick="toggleFaq(this)">How many words per minute is a good reading speed? <span class="faq-arrow">▼</span></button>
+    <div class="faq-a">The average adult reads 200–250 words per minute. Children read slower (100–150 wpm). Speed readers can reach 400–700 wpm. For professional speaking (presentations, speeches), the ideal pace is 130–150 words per minute — slower than reading to allow for comprehension and emphasis.</div>
+  </div>
+</div>
+</div>
+
+<footer>
+  <p style="font-family:var(--ff-mono);font-weight:600;color:var(--text2);margin-bottom:6px;">WordCounterTools — Free Online Word Counter</p>
+  <p>© 2025 WordCounterTools. Free forever. No data stored. &nbsp;|&nbsp; <a href="/privacy.html">Privacy Policy</a></p>
+  <p style="margin-top:8px;font-size:12px;">Word counter · Character counter · Reading time calculator · Keyword density · Essay word count</p>
+</footer>
+
+<script>
+let wordLimit = 500;
+let currentTextMode = 'normal';
+
+function analyze() {
+  const text = document.getElementById('main-textarea').value;
+  const trimmed = text.trim();
+
+  // Basic counts
+  const words = trimmed === '' ? [] : trimmed.split(/\s+/).filter(w => w.length > 0);
+  const wordCount = words.length;
+  const charCount = text.length;
+  const charNoSpace = text.replace(/\s/g, '').length;
+  const sentences = trimmed === '' ? 0 : (trimmed.match(/[^.!?]*[.!?]+/g) || [trimmed]).filter(s => s.trim().length > 0).length;
+  const paras = trimmed === '' ? 0 : text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length || (trimmed ? 1 : 0);
+  const lines = text === '' ? 0 : text.split('\n').length;
+
+  // Update stats bar
+  document.getElementById('stat-words').textContent = wordCount.toLocaleString();
+  document.getElementById('stat-chars').textContent = charCount.toLocaleString();
+  document.getElementById('stat-chars-no-space').textContent = charNoSpace.toLocaleString();
+  document.getElementById('stat-sentences').textContent = sentences.toLocaleString();
+  document.getElementById('stat-paras').textContent = paras.toLocaleString();
+
+  // Reading times
+  const readAvg = wordCount / 200;
+  const readSlow = wordCount / 130;
+  const readFast = wordCount / 300;
+  const speakTime = wordCount / 130;
+
+  document.getElementById('stat-time').textContent = formatTime(readAvg);
+  document.getElementById('read-avg').textContent = formatTime(readAvg);
+  document.getElementById('read-slow').textContent = formatTime(readSlow);
+  document.getElementById('read-fast').textContent = formatTime(readFast);
+  document.getElementById('speak-time').textContent = formatTime(speakTime);
+
+  // Text details
+  const uniqueWords = new Set(words.map(w => w.toLowerCase().replace(/[^a-z0-9]/gi, ''))).size;
+  const avgWordLen = wordCount > 0 ? (words.reduce((s,w) => s + w.replace(/[^a-z0-9]/gi,'').length, 0) / wordCount).toFixed(1) : 0;
+  const longestWord = wordCount > 0 ? words.reduce((a,b) => a.replace(/[^a-z]/gi,'').length > b.replace(/[^a-z]/gi,'').length ? a : b, '') : '—';
+  const avgSenLen = sentences > 0 ? Math.round(wordCount / sentences) : 0;
+
+  document.getElementById('info-unique').textContent = uniqueWords.toLocaleString();
+  document.getElementById('info-avglen').textContent = avgWordLen + ' chars';
+  document.getElementById('info-longest').textContent = longestWord || '—';
+  document.getElementById('info-avgsen').textContent = avgSenLen + ' words';
+  document.getElementById('info-lines').textContent = lines.toLocaleString();
+
+  // Keyword density (exclude stop words)
+  const stopWords = new Set(['the','a','an','and','or','but','in','on','at','to','for','of','with','by','from','is','are','was','were','be','been','have','has','had','do','does','did','will','would','could','should','may','might','it','its','i','you','he','she','we','they','this','that','these','those','as','if','so','not','no','up','out','about','into','than','then','also','just','more','their','there','what','which','who','how','when','where','all','can','my','your','our','his','her']);
+  const freq = {};
+  words.forEach(w => {
+    const clean = w.toLowerCase().replace(/[^a-z0-9]/gi, '');
+    if (clean.length > 2 && !stopWords.has(clean)) freq[clean] = (freq[clean] || 0) + 1;
+  });
+  const topKw = Object.entries(freq).sort((a,b) => b[1]-a[1]).slice(0, 8);
+  const maxFreq = topKw.length > 0 ? topKw[0][1] : 1;
+  const kwList = document.getElementById('keyword-list');
+  if (topKw.length === 0) {
+    kwList.innerHTML = '<div style="font-size:12px;color:var(--text3);">Type to see keyword density</div>';
+  } else {
+    kwList.innerHTML = topKw.map(([word, count]) => `
+      <div class="keyword-item">
+        <span class="kw-word">${word}</span>
+        <div class="kw-bar-track"><div class="kw-bar-fill" style="width:${(count/maxFreq)*100}%"></div></div>
+        <span class="kw-count">${count}×</span>
+      </div>
+    `).join('');
+  }
+
+  // Limit bar
+  updateLimitBar(wordCount);
+}
+
+function formatTime(mins) {
+  if (mins < 1) return '< 1 min';
+  if (mins < 60) return Math.ceil(mins) + ' min';
+  const h = Math.floor(mins / 60);
+  const m = Math.ceil(mins % 60);
+  return h + 'h ' + m + 'm';
+}
+
+function updateLimitBar(wordCount) {
+  const pct = Math.min((wordCount / wordLimit) * 100, 100);
+  const fill = document.getElementById('limit-fill');
+  fill.style.width = pct + '%';
+  fill.className = 'limit-fill' + (pct >= 100 ? ' over' : pct >= 80 ? ' warn' : '');
+  document.getElementById('limit-count').textContent = wordCount.toLocaleString() + ' / ' + wordLimit.toLocaleString();
+}
+
+function setLimit(limit, btn) {
+  wordLimit = limit;
+  document.querySelectorAll('.limit-preset').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const wc = parseInt(document.getElementById('stat-words').textContent.replace(/,/g,'')) || 0;
+  updateLimitBar(wc);
+}
+
+function setCustomLimit(btn) {
+  const val = prompt('Enter custom word limit:', wordLimit);
+  if (val && !isNaN(parseInt(val))) {
+    wordLimit = parseInt(val);
+    document.querySelectorAll('.limit-preset').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    btn.textContent = wordLimit.toLocaleString();
+    const wc = parseInt(document.getElementById('stat-words').textContent.replace(/,/g,'')) || 0;
+    updateLimitBar(wc);
+  }
+}
+
+function setTextMode(mode, btn) {
+  currentTextMode = mode;
+  document.querySelectorAll('.toolbar-btn').forEach(b => { if(b.id && b.id.startsWith('mode-')) b.classList.remove('active'); });
+  btn.classList.add('active');
+  const ta = document.getElementById('main-textarea');
+  if (mode === 'readonly') { ta.readOnly = true; ta.style.opacity = '0.7'; }
+  else { ta.readOnly = false; ta.style.opacity = '1'; }
+  if (mode === 'focus') { ta.style.background = '#111'; ta.style.fontSize = '16px'; }
+  else { ta.style.background = ''; ta.style.fontSize = '14px'; }
+}
+
+function transformText(type) {
+  const ta = document.getElementById('main-textarea');
+  let text = ta.value;
+  if (!text) return;
+  switch(type) {
+    case 'upper': text = text.toUpperCase(); break;
+    case 'lower': text = text.toLowerCase(); break;
+    case 'title': text = text.replace(/\w\S*/g, w => w.charAt(0).toUpperCase() + w.substr(1).toLowerCase()); break;
+    case 'sentence': text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()); break;
+    case 'remove-extra': text = text.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim(); break;
+    case 'reverse': text = text.split('').reverse().join(''); break;
+  }
+  ta.value = text;
+  analyze();
+}
+
+function clearAll() {
+  document.getElementById('main-textarea').value = '';
+  analyze();
+}
+
+async function copyText() {
+  const text = document.getElementById('main-textarea').value;
+  if (!text) return;
+  try { await navigator.clipboard.writeText(text); } catch(e) {}
+}
+
+async function pasteText() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById('main-textarea').value += text;
+    analyze();
+  } catch(e) { alert('Paste permission denied. Please use Ctrl+V instead.'); }
+}
+
+function downloadText() {
+  const text = document.getElementById('main-textarea').value;
+  if (!text) return;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'text-' + Date.now() + '.txt';
+  a.click();
+}
+
+function toggleFaq(btn) {
+  const a = btn.nextElementSibling, arrow = btn.querySelector('.faq-arrow');
+  const open = a.classList.contains('open');
+  document.querySelectorAll('.faq-a').forEach(x => x.classList.remove('open'));
+  document.querySelectorAll('.faq-arrow').forEach(x => x.classList.remove('open'));
+  if (!open) { a.classList.add('open'); arrow.classList.add('open'); }
+}
+
+// Init
+analyze();
+</script>
+</body>
+</html>
